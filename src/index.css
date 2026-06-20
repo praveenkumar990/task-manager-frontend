@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-slate-50 text-slate-900 transition-colors duration-300;
+  }
+
+  body.dark {
+    @apply bg-slate-950 text-slate-50;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+
+  .dark .glass {
+    @apply bg-slate-900/70 backdrop-blur-md border border-slate-800/50 shadow-black/40;
+  }
+
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-lg border border-white/20 shadow-lg rounded-2xl hover:shadow-xl transition-all duration-300;
+  }
+
+  .dark .glass-card {
+    @apply bg-slate-900/60 backdrop-blur-lg border border-slate-800/30 shadow-2xl rounded-2xl hover:shadow-primary-950/20 hover:border-slate-800/60 transition-all duration-300;
+  }
+
+  /* Custom input styling for premium feel */
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+
+  .dark .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950/40 text-slate-100 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+
+  /* Button transitions and gradients */
+  .btn-primary {
+    @apply px-4 py-2.5 bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 text-white font-medium rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-primary-500/35 active:scale-[0.98] transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl active:scale-[0.98] transition-all duration-200;
+  }
+
+  .dark .btn-secondary {
+    @apply px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-xl active:scale-[0.98] transition-all duration-200;
+  }
+}
